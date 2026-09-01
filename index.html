@@ -355,9 +355,11 @@ return guess;
 
 }
 
-function showMessage(text){
+function showMessage(text,duration=2000){
 
 message.textContent=text;
+
+if(duration===0) return;
 
 setTimeout(()=>{
 
@@ -367,7 +369,7 @@ message.textContent="";
 
 }
 
-},2000);
+},duration);
 
 }
 
@@ -417,9 +419,25 @@ key.classList.add(color);
 
 document.addEventListener("keydown",e=>{
 
-if(gameOver) return;
-
 const key=e.key.toUpperCase();
+
+if(e.key==="Enter"){
+
+if(gameOver){
+
+restart.click();
+
+}else{
+
+submitGuess();
+
+}
+
+return;
+
+}
+
+if(gameOver) return;
 
 if(/^[A-Z]$/.test(key)){
 
@@ -430,12 +448,6 @@ typeLetter(key);
 else if(e.key==="Backspace"){
 
 deleteLetter();
-
-}
-
-else if(e.key==="Enter"){
-
-submitGuess();
 
 }
 
@@ -557,7 +569,7 @@ if(currentRow>=6){
 
 gameOver=true;
 
-showMessage("Answer: "+answer);
+showMessage("Answer: "+answer,0);
 
 restart.style.display="block";
 
